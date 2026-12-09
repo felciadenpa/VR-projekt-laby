@@ -65,6 +65,21 @@ public class VRSceneEnhancer : MonoBehaviour
         {
             SetupGrabbableProps();
         }
+
+        SetupEnemies();
+    }
+
+    private void SetupEnemies()
+    {
+        GameObject[] allObjects = FindObjectsByType<GameObject>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        foreach (GameObject obj in allObjects)
+        {
+            if (obj.name.StartsWith("Enemy", System.StringComparison.OrdinalIgnoreCase)
+                && obj.GetComponent<EnemyTarget>() == null)
+            {
+                obj.AddComponent<EnemyTarget>();
+            }
+        }
     }
 
     private void EnsureInteractionManager()
